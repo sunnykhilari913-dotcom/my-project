@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Saaras Designs · Interior Design Portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ========== CSS RESET & VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+          /* ========== RESPONSIVE ENHANCEMENTS - ADD THESE ROWS ========== */
+    /* Extra small devices (phones, 480px and below) */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 0.95rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .gallery {
+        gap: 1rem;
+      }
+      .overlay h3 {
+        font-size: 1.1rem;
+      }
+      .overlay p {
+        font-size: 0.75rem;
+      }
+      .category-badge {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.8rem;
+      }
+      .contact-container {
+        padding: 1.5rem;
+      }
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+      .contact-info i {
+        width: 25px;
+        font-size: 1rem;
+      }
+      .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.8rem;
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* Small devices (landscape phones, 481px to 639px) */
+    @media (min-width: 481px) and (max-width: 639px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .about-image {
+        height: 300px;
+      }
+    }
+
+    /* Medium devices (tablets, 640px to 767px) */
+    @media (min-width: 640px) and (max-width: 767px) {
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+      }
+      .about-grid {
+        gap: 2rem;
+      }
+    }
+
+    /* Large devices (desktops, 768px to 1023px) */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero h1 {
+        font-size: 3.8rem;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    /* Extra large devices (large desktops, 1280px and up) */
+    @media (min-width: 1280px) {
+      .container {
+        padding: 0 2.5rem;
+      }
+      .hero h1 {
+        font-size: 5rem;
+      }
+      .gallery {
+        gap: 2rem;
+      }
+    }
+
+    /* Height-based adjustments for short screens */
+    @media (max-height: 600px) and (orientation: landscape) {
+      .hero {
+        min-height: 120vh;
+        padding: 4rem 0;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .nav-links {
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .gallery-item:hover .overlay {
+        transform: translateY(0);
+      }
+      .gallery-item .overlay {
+        transform: translateY(0);
+        background: linear-gradient(transparent, rgba(46,44,42,0.8));
+        padding: 1rem;
+      }
+      .btn:hover {
+        background: transparent;
+        color: var(--charcoal);
+      }
+      .btn:active {
+        background: var(--charcoal);
+        color: var(--cream);
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      header, footer, .hero-scroll, .btn, .category-tabs, .lightbox, .form-message {
+        display: none !important;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+      .section {
+        padding: 1rem 0;
+        page-break-inside: avoid;
+      }
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+      .overlay {
+        position: static;
+        background: none;
+        color: black;
+        transform: none;
+        padding: 0.5rem 0;
+      }
+      .category-badge {
+        display: none;
+      }
+    }
+
+    /* Dark mode support (optional, respects system preference) */
+    @media (prefers-color-scheme: dark) {
+      /* Only if user wants dark mode - keeping your original light aesthetic */
+    }
+
+    /* Safe area insets for modern phones (notch, dynamic island) */
+    @supports (padding: max(0px)) {
+      header {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      .hero {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+    }
+
+    /* Fix for iOS input zoom */
+    @media screen and (-webkit-min-device-pixel-ratio: 0) { 
+      select,
+      textarea,
+      input {
+        font-size: 16px !important; /* Prevents zoom on focus */
+      }
+    }
+
+    /* Landscape mode specific fixes */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .hero {
+        margin-top: 70px;
+        min-height: 110vh;
+      }
+      .nav-links {
+        padding: 1rem 2rem;
+      }
+      .gallery-item {
+        aspect-ratio: 16/9; /* Wider aspect for landscape */
+      }
+    }
+
+    /* High-resolution screens */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .gallery-item img {
+        image-rendering: crisp-edges; /* Better for high DPI */
+      }
+    }
+
+    /* Tablet portrait optimization */
+    @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-grid {
+        gap: 2.5rem;
+      }
+      .contact-container {
+        padding: 2rem;
+      }
+    }
+
+    /* Small tablets landscape */
+    @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Foldable devices / dual screen */
+    @media (spanning: single-fold-vertical) {
+      .container {
+        max-width: calc(100% - env(fold-left, 0) - env(fold-right, 0));
+      }
+    }
+
+    /* Reduce motion if user prefers */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Ensure minimum touch target size for interactive elements */
+    .nav-links a,
+    .category-tab,
+    .btn,
+    .menu-toggle,
+    .social-icons a,
+    .lightbox-close,
+    .back-btn {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fix for extremely small devices */
+    @media (max-width: 320px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .logo {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .category-tabs {
+        gap: 0.5rem;
+      }
+      .category-tab {
+        font-size: 0.8rem;
+        padding: 0.3rem 0;
+      }
+    }
+    :root {
+      --cream: #f8f5f0;
+      --warm-stone: #eae3d7;
+      --charcoal: #2e2c2a;
+      --taupe: #9c8e84;
+      --gold-leaf: #c5a47a;
+      --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ========== REUSABLE ========== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding: 6rem 0;
+      }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 2px;
+      background: var(--gold-leaf);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border: 1px solid var(--charcoal);
+      background: transparent;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ========== HEADER / NAV ========== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(248, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(46, 44, 42, 0.08);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        height: 80px;
+      }
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .logo {
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+      }
+    }
+
+    .logo span {
+      font-weight: 600;
+      color: var(--gold-leaf);
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 70px;
+      left: -100%;
+      width: 80%;
+      max-width: 350px;
+      height: 100vh;
+      background: var(--cream);
+      flex-direction: column;
+      padding: 3rem 2rem;
+      gap: 2rem;
+      box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+      transition: 0.4s ease;
+      display: flex;
+      font-size: 1.1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      z-index: 999;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        position: static;
+        width: auto;
+        max-width: none;
+        height: auto;
+        background: transparent;
+        flex-direction: row;
+        padding: 0;
+        box-shadow: none;
+        gap: 2.5rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        gap: 3rem;
+      }
+    }
+
+    .nav-links.active {
+      left: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.3rem 0;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--taupe);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: block;
+      font-size: 1.6rem;
+      cursor: pointer;
+      z-index: 1001;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* overlay when mobile menu open */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      z-index: 998;
+      backdrop-filter: blur(2px);
+    }
+
+    .menu-overlay.active {
+      display: block;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ddd6cf 0%, #f1ebe5 100%);
+      display: flex;
+      align-items: center;
+      margin-top: 70px;
+      position: relative;
+      overflow: hidden;
+      padding: 3rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        margin-top: 80px;
+      }
+    }
+
+    .hero-content {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .hero-content {
+        max-width: 550px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content {
+        max-width: 650px;
+      }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 480px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 4rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero h1 {
+        font-size: 4.5rem;
+      }
+    }
+
+    .hero h1 strong {
+      font-weight: 600;
+      color: var(--charcoal);
+      border-bottom: 3px solid var(--gold-leaf);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #4a4642;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    @media (min-width: 768px) {
+      .hero p {
+        font-size: 1.2rem;
+      }
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-scroll {
+        display: block;
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        color: var(--taupe);
+      }
+    }
+
+    /* ========== PORTFOLIO GALLERY ========== */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 480px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      background: var(--warm-stone);
+      width: 100%;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(46,44,42,0.9));
+      color: white;
+      padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .overlay {
+        padding: 2rem 1.5rem 1.5rem;
+      }
+    }
+
+    .gallery-item:hover .overlay,
+    .gallery-item:focus .overlay {
+      transform: translateY(0);
+    }
+
+    .overlay h3 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+
+    .overlay p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      border: 3px solid var(--cream);
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+      }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+      z-index: 2001;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      .lightbox-close {
+        top: 30px; right: 40px;
+        font-size: 3.5rem;
+      }
+    }
+
+    .lightbox-caption {
+      color: white;
+      margin-top: 1rem;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .lightbox-caption {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* ========== ABOUT ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .about-grid {
+        gap: 4rem;
+      }
+    }
+
+    .about-image {
+      background: var(--taupe);
+      height: 350px;
+      background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 10px 10px 0 var(--gold-leaf);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .about-image {
+        height: 450px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .about-image {
+        height: 500px;
+        box-shadow: 20px 20px 0 var(--gold-leaf);
+      }
+    }
+
+    .about-text h3 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .about-text h3 {
+        font-size: 2rem;
+      }
+    }
+
+    .signature {
+      font-family: 'Times New Roman', cursive;
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      color: var(--taupe);
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      background: var(--warm-stone);
+      padding: 2rem;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--cream);
+      border: 1px solid #ccc5bc;
+      font-size: 1rem;
+      transition: var(--transition);
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-leaf);
+      box-shadow: 0 0 0 3px rgba(197,164,122,0.2);
+    }
+
+    .contact-info i {
+      color: var(--gold-leaf);
+      width: 30px;
+      font-size: 1.2rem;
+      margin-right: 1rem;
+    }
+
+    .contact-info p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      word-break: break-word;
+    }
+
+    .form-message {
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--charcoal);
+      color: #bbb5ad;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .social-icons {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .social-icons a {
+      color: var(--cream);
+      font-size: 1.2rem;
+      transition: var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold-leaf);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar container">
+      <div class="logo">SAARAS<span>DESIGNS</span></div>
+      <div class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1>Interior <strong>poetry</strong><br>in spatial form</h1>
+        <p>Saaras Designs — crafting timeless interiors that breathe. Based in NYC, working worldwide.</p>
+        <a href="#portfolio" class="btn">View collections</a>
+      </div>
+      <div class="hero-scroll">Sakshi&Sunny</div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section container">
+      <h2 class="section-title">Selected work</h2>
+      <div class="gallery" id="galleryContainer"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Saaras Design studio interior"></div>
+        <div class="about-text">
+          <h2 class="section-title">Saaras Designs</h2>
+          <h3>Design with soul, spaces with story.</h3>
+          <p>Interior Designer with 5+ years of professional experience and extensive freelancing background, specializing in creating functional, elegant, and personalized interiors. Passionate about transforming spaces through thoughtful design, attention to detail, and a client-focused approach from concept to completion.</p>
+          <p>Based in Pune, I collaborate closely with clients to understand their lifestyle, preferences, and vision, transforming ideas into well-crafted interiors through thoughtful planning, material selection, and attention to detail.</p>
+          <div class="signature">Saaras Designs</div>
+        </div>
+      </div>
+    </section>
+
+   <!-- CONTACT SECTION with Netlify AJAX form -->
+    <section id="contact" class="section container">
+      <h2 class="section-title">Let's create</h2>
+      <div class="contact-container">
+        <div class="contact-form">
+          <form action="https://api.web3forms.com/submit" method="POST">
+           <input type="hidden" name="access_key" value="aa736af4-7b69-4a15-bb2f-4aee31c1edd1">
+          <form id="contactForm" name="contact" method="POST" netlify>
+            <input type="hidden" name="form-name" value="contact" />
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+              <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Send inquiry</button>
+            <div class="form-message" id="formMessage"></div>
+          </form>
+          </form>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> Alandi, Pune 412105</p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+918010122083">+91 8010122083</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:saarasdesigns.07@gmail.com">saarasdesigns.07@gmail.com</a></p>
+          <p><i class="fas fa-clock"></i> Mon–Fri 10am – 6pm (by appointment)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/saaras__designs?igsh=cnlmYWVkaTcxNzNl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/+918010122083" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.linkedin.com/in/sakshi-sarode-780b18235?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p>© 2025 Saaras Designs Interior Design – All rights reserved</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- MOBILE MENU ----------
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const menuOverlay = document.getElementById('menuOverlay');
+
+      function closeMenu() {
+        navLinks.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      function openMenu() {
+        navLinks.classList.add('active');
+        menuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (navLinks.classList.contains('active')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      menuOverlay.addEventListener('click', closeMenu);
+
+      // close on escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+          closeMenu();
+        }
+      });
+
+      // smooth scroll + close menu on link click
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            closeMenu();
+          }
+        });
+      });
+
+      // ---------- PORTFOLIO DATA ----------
+      const portfolioItems = [
+        // Living Area (6 images)
+        { img: 'images/Picture1.jpg', title: 'Modern Living Room', category: 'Living Area' },
+        { img: 'images/Picture2.jpg', title: 'Modern Living Room', category: 'Living Area' },
+        { img: 'images/Picture5.jpg', title: 'Modern Living Room', category: 'Living Area' },
+        { img: 'images/Picture12.jpeg', title: 'Modern Living Room', category: 'Living Area' },
+        { img: 'images/Picture15.jpeg', title: 'Modern Living Room', category: 'Living Area' },
+        { img: 'images/Picture18.jpeg', title: 'Modern Living Room', category: 'Living Area' },
+
+        // Kitchen (3 images)
+        { img: 'images/Picture6.jpeg', title: 'Modern Kitchen', category: 'Kitchen' },
+        { img: 'images/Picture7.jpeg', title: 'Modern Kitchen', category: 'Kitchen' },
+        { img: 'images/Picture16.jpeg', title: 'Modern Kitchen', category: 'Kitchen' },
+
+        // Bedroom (4 images)
+        { img: 'images/Picture21.jpeg', title: 'Master Bedroom', category: 'Bedroom' },
+        { img: 'images/Picture22.jpeg', title: 'Master Bedroom', category: 'Bedroom' },
+        { img: 'images/Picture23.jpeg', title: 'Master Bedroom', category: 'Bedroom' },
+        { img: 'images/Picture25.jpeg', title: 'Master Bedroom', category: 'Bedroom' },
+
+        // Space (2 images)
+        { img: 'images/Picture3.jpg', title: 'Luxury Space', category: 'Space' },
+        { img: 'images/Picture20.jpeg', title: 'Luxury Space', category: 'Space' }
+      ];
+
+      const gallery = document.getElementById('galleryContainer');
+      function renderGallery() {
+        gallery.innerHTML = portfolioItems.map((item, index) => `
+          <div class="gallery-item" data-index="${index}" role="button" tabindex="0" aria-label="View ${item.title}">
+            <img src="${item.img}" alt="${item.title}" loading="lazy">
+            <div class="overlay">
+              <h3>${item.title}</h3>
+              <p>${item.category}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderGallery();
+
+      // LIGHTBOX
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCaption.innerText = caption;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        lightboxImg.src = ''; // prevent flash
+      }
+
+      // attach listeners to gallery items
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          const imgSrc = item.querySelector('img').src;
+          const title = item.querySelector('.overlay h3').innerText;
+          openLightbox(imgSrc, title);
+        });
+        // keyboard accessibility
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+
+      // ---------- CONTACT FORM - NETLIFY AJAX SUBMISSION ----------
+      const contactForm = document.getElementById('contactForm');
+      const formMessage = document.getElementById('formMessage');
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        formMessage.innerHTML = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const formData = new FormData(contactForm);
+
+        try {
+          const response = await fetch('contact.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString()
+          });
+
+          if (response.ok) {
+            formMessage.style.color = '#2e2c2a';
+            formMessage.innerHTML = '<i class="fas fa-check-circle" style="color: #c5a47a;"></i> Thank you! Your enquiry has been sent.';
+            contactForm.reset();
+          } else {
+            formMessage.style.color = '#b33';
+            formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Something went wrong. Please try again.';
+          }
+        } catch (error) {
+          formMessage.style.color = '#b33';
+          formMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Network error. Please check your connection.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send inquiry';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
